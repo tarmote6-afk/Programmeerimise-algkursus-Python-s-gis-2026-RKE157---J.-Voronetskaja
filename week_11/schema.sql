@@ -1,0 +1,42 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE Game (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL,
+    releaseYear INTEGER NOT NULL,
+    description TEXT
+);
+
+CREATE TABLE Genre (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE Platform (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE Publisher (
+    id INTEGER PRIMARY KEY,
+    name TEXT NOT NULL UNIQUE
+);
+
+CREATE TABLE GengreInGame (
+    id INTEGER PRIMARY KEY,
+    gameID INTEGER NOT NULL REFERENCES Game(id) ON DELETE CASCADE,
+    genreID INTEGER NOT NULL REFERENCES Genre(id),
+    UNIQUE (gameID, genreID)
+);
+
+CREATE TABLE GamePlatform (
+    gameID INTEGER NOT NULL REFERENCES Game(id) ON DELETE CASCADE,
+    platformID INTEGER NOT NULL REFERENCES Platform(id),
+    PRIMARY KEY (gameID, platformID)
+);
+
+CREATE TABLE GamePublisher (
+    gameID INTEGER NOT NULL REFERENCES Game(id) ON DELETE CASCADE,
+    publisherID INTEGER NOT NULL REFERENCES Publisher(id),
+    PRIMARY KEY (gameID, publisherID)
+);
